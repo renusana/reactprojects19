@@ -1,0 +1,26 @@
+// to do slice features page -project 2
+
+import { createSlice } from "@reduxjs/toolkit";
+
+const todoSlice = createSlice({
+    name: "todo",
+    initialState: [],
+    reducers: {
+        addTodo: (state, action) => {
+            state.push({ id: Date.now(), text: action.payload, completed: false });
+        },
+        deleteTodo: (state, action) => {
+            return state.filter(todo => todo.id !== action.payload);
+        },
+        toggleTodo: (state, action) => {
+            const todo = state.find(t => t.id === action.payload);
+            if (todo) todo.completed = !todo.completed;
+        }
+    }
+});
+
+// actions
+export const { addTodo, deleteTodo, toggleTodo } = todoSlice.actions;
+
+// reducer
+export default todoSlice.reducer;
